@@ -15,8 +15,9 @@
     <meta property="og:url" content="https://pd2hub.github.io/giveaway.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/stick-no-bills.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="site.css?v=25">
+    <link rel="stylesheet" href="site.css?v=26">
     <script src="theme.js"></script>
+    <link rel="stylesheet" href="giveaway.css?v=1">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -49,6 +50,7 @@
                     <h1>Giveaway</h1>
                     <p>Free loot, fair draws, no strings.</p>
                 </div>
+                <svg class="drawing" viewBox="0 0 230 92" aria-hidden="true"><path d="M52 28V2H228V90H52V64M60 28V10H220V82H60V64M52 28H60M52 64H60"/><path d="M52 28H14V20H52M16 28A36 36 0 0 0 52 64M33 28V34M26 34H40"/><path d="M72 10V24H208V10M89 10V24M106 10V24M123 10V24M140 10V24M157 10V24M174 10V24M191 10V24"/><path d="M100 42H172V70H100Z"/><path d="M108 48H124V54H108ZM128 48H144V54H128ZM148 48H164V54H148ZM118 58H134V64H118ZM138 58H154V64H138Z"/></svg>
             </div>
             <div class="wall"><span class="door door-bottom"></span></div>
         </div>
@@ -70,11 +72,13 @@
                         <p id="prizeMeta" class="is-off"></p>
                         <p id="giveawayEnds" class="prize-ends is-off"></p>
                     </section>
+                    <p class="last-hour" id="lastHour" hidden>Last hour</p>
+                    <!-- The digits are filled in by giveaway.js; screen readers get the line of text above instead -->
                     <div class="clock" id="clock" aria-hidden="true" hidden>
-                        <div><b id="clockDays">00</b>days</div>
-                        <div><b id="clockHours">00</b>hours</div>
-                        <div><b id="clockMinutes">00</b>min</div>
-                        <div><b id="clockSeconds">00</b>sec</div>
+                        <div class="clock-long"><b id="clockDays"></b>days</div>
+                        <div class="clock-long"><b id="clockHours"></b>hours</div>
+                        <div><b id="clockMinutes"></b>min</div>
+                        <div><b id="clockSeconds"></b>sec</div>
                     </div>
                     <div class="prize-lines">
                         <p id="giveawayEntryCount" class="is-off"></p>
@@ -133,8 +137,8 @@
         </div>
     </footer>
 
-    <script src="main.js?v=17"></script>
-    <script src="giveaway.js?v=2"></script>
+    <script src="main.js?v=18"></script>
+    <script src="giveaway.js?v=3"></script>
 
 </body>
 </html>
