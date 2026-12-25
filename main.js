@@ -39,7 +39,7 @@ function initNavToggle() {
     }
 }
 
-// The Market, Trading and Giveaway buttons in the menu open a list. Without JavaScript they stay
+// The Market, Trading and Rewards buttons in the menu open a list. Without JavaScript they stay
 // normal links. Add an entry here to show it on every page.
 const MARKET_MENU = [
     ['market.html#browse', 'Browse skins'],
@@ -53,7 +53,7 @@ const TRADING_MENU = [
     ['sell-cheap-payday-2-skins.html', 'Sell 3-cent skins'],
     ['trade.html#safety', 'Trade safely']
 ];
-const GIVEAWAY_MENU = [
+const REWARDS_MENU = [
     ['giveaway.html', 'Current giveaway'],
     ['wheel.html', 'Welcome wheel'],
     ['rules.html#giveaway-rules', 'Giveaway rules']
@@ -447,8 +447,8 @@ async function renderAdminNavLink() {
 // A small label at the bottom of the page for visitors who still have something to do on the
 // welcome wheel (wheel.html). Closing it hides it in this browser until there is something new to say.
 const WHEEL_NOTICES = {
-    guest: ['Win your first skin', 'Sign in for one free spin on the welcome wheel.'],
-    spin: ['You have a free spin', 'Every spin on the welcome wheel wins a skin.'],
+    guest: ['Spin and win a prize', 'Sign in for one free spin on the welcome wheel.'],
+    spin: ['You have a free spin', 'Every spin on the welcome wheel wins a prize.'],
     claim: ['Your skin is waiting', 'Enter your trade URL, so we can send it to you.']
 };
 const WHEEL_NOTICE_KEY = 'wheel_notice_closed';
@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavToggle();
     initNavMenu('market', MARKET_MENU);
     initNavMenu('trade', TRADING_MENU);
-    initNavMenu('giveaway', GIVEAWAY_MENU);
+    initNavMenu('giveaway', REWARDS_MENU);
     initSteamLoginLink();
     renderSteamUserBadge();
     const giveawayForm = document.getElementById('giveawayForm');
