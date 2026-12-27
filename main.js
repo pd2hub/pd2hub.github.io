@@ -113,6 +113,29 @@ function initNavMenu(page, entries) {
     });
 }
 
+// --- THE KEYBOARD'S PLACE ON THE PAGE ---
+// When a button switches off or goes away after it was pressed, the browser forgets where the keyboard
+// was, and people who don't use a mouse start at the top of the page again. holdFocus remembers
+// whether the keyboard was in `box`; the function it returns moves it to `target`, but only if it was
+// really lost, so nobody is pulled away from something else.
+function focusOn(target) {
+    if (!target) return;
+    if (!target.matches('a, button, input, select')) {
+        target.tabIndex = -1;
+        target.classList.add('focus-stop');
+    }
+    target.focus({ preventScroll: true });
+}
+
+function holdFocus(box) {
+    const had = box.contains(document.activeElement);
+    return target => {
+        const now = document.activeElement;
+        const lost = !now || now === document.body || now.disabled || now.closest('[hidden]');
+        if (had && lost) focusOn(target);
+    };
+}
+
 // --- TOAST NOTIFICATIONS ---
 let toastTimer = null;
 function showToast(message) {
@@ -538,7 +561,9 @@ async function showWheelNotice() {
     close.textContent = '×';
     close.addEventListener('click', () => {
         try { localStorage.setItem(WHEEL_NOTICE_KEY, kind); } catch {}
+        const giveBack = holdFocus(card);
         card.remove();
+        giveBack(document.getElementById('main'));
     });
     card.append(link, close);
     document.body.append(card);
@@ -666,6 +691,13 @@ function endedRoundText(data) {
     return `This round has ended. ${several ? 'Winners' : 'Winner'} incoming!`;
 }
 
+// A round that ended without a single entry has no winners to wait for. Until the admin starts the next
+// one, visitors see it like no round at all.
+function withoutEmptyRound(data) {
+    const nobodyCame = data.endsAt && new Date(data.endsAt) <= new Date() && data.totalEntries === 0;
+    return nobodyCame ? { ...data, active: false, endsAt: null, prizes: null } : data;
+}
+
 // Says how many people win, next to the prize and in the "How it works" steps
 function showWinnerCount(data, prizeCount) {
     const several = data.winnerCount > 1;
@@ -708,7 +740,7 @@ async function loadGiveawayInfo() {
     if (!data || request !== giveawayRequest) return;
     if (!giveawayShown) say('');
     giveawayShown = true;
-    showGiveaway(data, prizeEl);
+    showGiveaway(withoutEmptyRound(data), prizeEl);
 }
 
 function showGiveaway(data, prizeEl) {
@@ -864,6 +896,7 @@ async function handleGiveawaySubmit(event) {
         return;
     }
     const originalLabel = submitBtn.textContent;
+    const giveBack = holdFocus(event.target);
     submitBtn.disabled = true;
     submitBtn.textContent = 'Entering…';
     let entered = false;
@@ -885,6 +918,7 @@ async function handleGiveawaySubmit(event) {
             submitBtn.disabled = false;
             submitBtn.textContent = originalLabel;
         }
+        giveBack(entered ? document.getElementById('prizeName') : submitBtn);
     }
 }
 
